@@ -5,39 +5,33 @@
 }
 
 /* === your rules === */
+header ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  justify-content: end;
+  width: 95vw;
+}
 header {
   background-color: black;
   display: flex;
+  font-size: 1.1rem;
   position: sticky;
   top: 0;
 }
-.logo {
-  justify-content: left;
-  display: flex;
-  align-items: center;
-}
-
-nav {
-  background-color: black;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: end;
-
-  margin-left: 75vw;
-}
-
-ul {
-  list-style: none;
-  display: flex;
-  gap: 2rem;
-}
-
 header a {
   text-decoration: none;
+  display: flex;
   color: white;
+  align-items: center;
+}
+.logo {
+  margin-left: 1rem;
 }
 
 main {
-  margin-top: 56vh;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem 25vw;
+  font-size: large;
 }

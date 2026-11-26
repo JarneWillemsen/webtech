@@ -1,0 +1,66 @@
+/* stijl.css - labo 7, kaaien (reset.css is linked before this file) */
+
+/* === fonts === */
+
+/* === tokens === */
+:root {
+  --oppervlak: hsl(200 30% 97%);
+  --inkt: hsl(205 40% 12%);
+  --gedempt: hsl(205 12% 40%);
+  --accent: hsl(200 70% 32%);
+  --lijn: hsl(200 20% 82%);
+  --donkere-vlak: rgb(0 0 0 / 0.55);
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url(../fonts/fraunces-latin-wght-normal.woff2);
+}
+/* === base === */
+.held {
+  background-image: url(../afbeeldingen/kaaien.jpg);
+  background-position: center;
+  background-size: cover;
+  min-height: 40vh;
+  max-width: 100vh;
+  display: flex;
+  flex-direction: column;
+  place-items: center;
+}
+.paneel {
+  margin-top: 20vh;
+  margin-bottom: 4vh;
+  background-color: var(--donkere-vlak);
+  max-width: 90vw;
+  color: white;
+  min-height: 30vh;
+  padding: 4vh;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+.paneel a {
+  background-color: var(--accent);
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 2rem;
+  text-align: center;
+}
+.bovenkop {
+  grid-column: -1/1;
+}
+h1 {
+  grid-column: -1/1;
+}
+.lead {
+  grid-column: -1/1;
+}
+
+/* === the hero: photo as background, text on a dark panel (7.10, F7.10) === */
+
+/* === main, aside with a corner decoration, footer with a repeating tile === */
