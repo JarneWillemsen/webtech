@@ -2,15 +2,131 @@
 
 /* === tokens: a dark board === */
 :root {
+  --oppervlakte: hsl(210 30% 10%);
+  --gedempt: hsl(210 10% 65%);
+  --accent: hsl(45 95% 55%);
+  --lijn: hsl(210 15% 25%);
+  --curve: ease-out;
+  --duur: 200ms;
+}
+@import url("fonts.css");
+body {
+  font-family: "Atkinson Hyperlegible";
+  height: 100svh;
+  background-color: var(--oppervlakte);
+  color: white;
+  padding: 1rem;
+}
+.naam {
+  color: var(--gedempt);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+.live {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.live::before {
+  content: "";
+  height: 0.6rem;
+  width: 0.6rem;
+  display: inline-block;
+  background-color: var(--accent);
+  border-radius: 100%;
+  margin-right: 0.2rem;
+}
+main {
+  padding-top: 1rem;
+}
+.vertrekken {
+  display: flex;
+  flex-direction: column;
 
+  list-style: none;
+  padding: 0rem;
+  height: 85vh;
+}
+.vertrek {
+  border-bottom: solid 2px var(--lijn);
+  padding: 2rem 0rem;
+  display: flex;
+  align-items: center;
+}
+.naar {
+  padding-left: 3rem;
+  font-size: 1.5rem;
+  font-weight: lighter;
+}
+.status {
+  margin-left: auto;
+  text-align: right;
+  display: flex;
+}
+.vertrokken {
+  color: var(--lijn);
+}
+.vertrekken .vertrek:nth-child(2) .status {
+  color: var(--gedempt);
+}
+.vertrekken .vertrek:nth-child(3) .status {
+  color: var(--gedempt);
+}
+.vertrekken .vertrek:nth-child(5) .status {
+  color: var(--gedempt);
+}
+.tijd {
+  font-size: 1.5rem;
+  font-weight: bold;
 }
 
-/* === base: header, list, footer at the bottom (4.7) === */
+.laden {
+  display: flex;
+  place-items: center;
+}
+.laden::before {
+  content: "";
+  display: inline-block;
+  height: 1.4rem;
+  width: 1.4rem;
+  border: 0.25rem solid var(--gedempt);
+  border-top-color: #f1c40f;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  box-sizing: border-box;
+  animation: laden-draaien 1s linear infinite;
+}
 
-/* === the live dot: a pseudo-element that pulses (8.4, 8.6) === */
-
-/* === the departures === */
-
-/* === the loading ring and the extra departure (8.4) === */
-
-/* === reduced motion (8.5) === */
+@keyframes laden-draaien {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.extra {
+  color: var(--accent);
+  font-weight: bold;
+}
+footer {
+  color: var(--gedempt);
+  padding-bottom: 1rem;
+}
+.nieuw {
+  animation-fill-mode: both;
+  animation: invliegen 700ms var(--curve) var(--duur);
+}
+@keyframes invliegen {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0rem);
+  }
+}
