@@ -1,0 +1,105 @@
+/* stijl.css - labo 9, strepen (reset.css is linked before this file) */
+
+/* === tokens: a picture has no roles, so name each token after its colour === */
+:root {
+  --crème: hsl(42 70% 93%);
+  --inkt: hsl(45 20% 15%);
+  --marine: hsl(225 90% 32%);
+  --geel: hsl(47 100% 50%);
+  --zand: hsl(36 60% 88%);
+  --rood: hsl(2 100% 61%);
+  --blauw: hsl(224 80% 47%);
+  --hemel: hsl(225 82% 57%);
+  --wit: hsl(48 100% 98%);
+  --zwart: hsl(0 0% 0%);
+}
+
+/* === the canvas: four columns that fill the window (4.5) === */
+body {
+  background-color: var(--wit);
+  height: 100svh;
+}
+.doek {
+  background-color: var(--crème);
+  grid-column: 1/2;
+  display: grid;
+  grid-template-columns: 2fr 3fr 1fr 4fr;
+}
+.rand {
+  display: grid;
+  grid-template-rows: 4fr 1fr 4fr;
+}
+.snippers {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  width: 100%;
+  padding: 0.3rem;
+  padding-top: 2rem;
+  place-items: center;
+}
+span:nth-child(1) {
+  rotate: -45deg;
+}
+span:nth-child(3) {
+  rotate: 45deg;
+}
+span:nth-child(4) {
+  rotate: -40deg;
+}
+span:nth-child(5) {
+  rotate: 35deg;
+}
+span:nth-child(6) {
+  rotate: -25deg;
+}
+span {
+  background-color: var(--zwart);
+  height: 0.6rem;
+  width: 5rem;
+}
+
+.breed {
+  background-color: var(--blauw);
+  grid-column: 2/3;
+  height: 100svh;
+}
+.blokken {
+  background-color: var(--wit);
+}
+.fijn {
+  background-color: var(--wit);
+}
+.banden {
+  background: repeating-linear-gradient(
+    var(--blauw) 0 33%,
+    var(--crème) 33% 66%
+  );
+}
+.hoek {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--geel) 0 33%,
+    var(--crème) 33% 45%
+  );
+}
+.breed {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--rood) 0 20%,
+    var(--blauw) 20% 40%
+  );
+}
+.blokken {
+  background: repeating-linear-gradient(var(--zwart) 0, 5%, var(--wit) 5% 10%);
+}
+.fijn {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--wit) 0 3%,
+    var(--hemel) 3% 6%
+  );
+}
+/* === column 1: six dashes (8.3), bands and a corner (8.7) === */
+
+/* === column 2 to 4: one repeating gradient each (8.7) === */
